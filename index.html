@@ -50,6 +50,12 @@ h1{font-size:clamp(38px,6vw,58px)}
 .sub.ok{filter:drop-shadow(0 0 14px var(--sun))}.sub.no{opacity:.45}
 @keyframes sway{to{transform:translate(16px,-10px)}}
 main section{padding-block:64px}
+.film{background:#e6f3f4;text-align:center}.film p{margin:12px 0 26px;color:var(--sub)}
+#film{position:relative;display:block;max-width:900px;aspect-ratio:16/9;margin:0 auto;border-radius:22px;overflow:hidden;background:#0b3f4a;box-shadow:0 18px 40px #0b3f4a40}
+#film img,#film iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+#film i{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px;border-radius:50%;background:var(--sun);box-shadow:0 6px 20px #0006}
+#film i:after{content:"";position:absolute;left:36px;top:26px;border:20px solid transparent;border-left:30px solid #2b2100;border-right:0}
+#film:focus-visible{outline:4px solid var(--mid);outline-offset:4px}
 h2{font-size:clamp(30px,4.6vw,42px)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 .two p{margin-top:16px;color:var(--sub)}
@@ -65,7 +71,7 @@ h2{font-size:clamp(30px,4.6vw,42px)}
 .free li{padding:12px 0;border-bottom:1px solid #ffffff3a;font-size:18px}.free p{margin-top:22px;color:#d8edef}
 details{border-bottom:2px solid #dbe5e6;padding:4px 0}summary{cursor:pointer;font-weight:800;font-size:18px;padding:14px 0}details p{padding-bottom:18px;color:var(--sub)}
 footer{background:#07303a;color:#cfe3e6;padding-block:44px;font-size:15px}footer .stores{margin:18px 0 26px}footer h2{color:#fff}
-@media(max-width:800px){.hero,.two{grid-template-columns:minmax(0,1fr);gap:26px}.flip>.shot{order:0}#tank{height:400px}main section{padding-block:46px}.nums dl{grid-template-columns:repeat(2,minmax(0,1fr))}.free ul{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){#film i{scale:.65}.hero,.two{grid-template-columns:minmax(0,1fr);gap:26px}.flip>.shot{order:0}#tank{height:400px}main section{padding-block:46px}.nums dl{grid-template-columns:repeat(2,minmax(0,1fr))}.free ul{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.sub{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -82,6 +88,10 @@ footer{background:#07303a;color:#cfe3e6;padding-block:44px;font-size:15px}footer
 </div>
 </div></header>
 <main>
+<section class="film"><div class="in"><h2>영상으로 먼저 만나 보세요</h2>
+<p>단어 카드부터 게임 같은 복습까지, 2분 반이면 볼 수 있습니다.</p>
+<a id="film" href="https://www.youtube.com/watch?v=-8vJPMzc0Sk" aria-label="공부해보카 소개 영상 재생"><img src="img/video.png" width="1120" height="630" loading="lazy" alt=""><i></i></a>
+</div></section>
 <section><div class="in two">
 <div><h2>단어마다 떠올릴 그림이 있습니다</h2>
 <p>뜻을 떠올리게 하는 그림, 발음 기호, 발음 듣기, 예문이 카드 한 장에 함께 나옵니다.</p>
@@ -120,6 +130,8 @@ footer{background:#07303a;color:#cfe3e6;padding-block:44px;font-size:15px}footer
 {
 // 그림, 낱말, 뜻, 맞는 짝인가, 자리(왼쪽·위 %), 창의 자리(왼쪽·위·너비·높이 %)
 const S=[['canary','depend','의지하다',1,3,14,28,46,50,41,'depend = 의지하다'],['ruby','ancient','가까운',0,51,20,30,36,48,46,'ancient = 아주 오래된'],['shark','improve','나아지다',1,49,45,23,36,46,40,'improve = 나아지다'],['bluefin','borrow','빌려주다',0,2,46,30,58,57,28,'borrow = 빌리다, lend = 빌려주다'],['capsule','reason','이유',1,26,74,34,57,54,30,'reason = 이유']];
+// 소개 영상 — 누르기 전에는 유튜브를 불러오지 않는다
+document.getElementById('film').onclick=ev=>{if(ev.ctrlKey||ev.metaKey||ev.shiftKey)return;ev.preventDefault();const b=document.createElement('div');b.id='film';b.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/-8vJPMzc0Sk?autoplay=1&rel=0&playsinline=1" title="공부해보카 소개 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';ev.currentTarget.replaceWith(b)};
 const t=document.getElementById('tank'),say=document.getElementById('say');let hit=0;
 S.forEach(([f,w,k,ok,x,y,a,b,c,d,m],i)=>{const e=document.createElement('button');e.type='button';e.className='sub';e.style.cssText=`left:${x}%;top:${y}%;animation-delay:${-i*1.3}s`;e.setAttribute('aria-label',`${w}, ${k}`);
 e.innerHTML=`<img src="img/${f}.webp" alt=""><span style="left:${a}%;top:${b}%;width:${c}%;height:${d}%">${w}<br>${k}</span>`;
